@@ -3,53 +3,205 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Peptide &amp; Solution Calculator | MW, pI, Reconstitution &amp; Dilution — DCHEMI</title>
-  <meta name="description" content="Free, open-source peptide calculator for average MW, estimated pI, net charge, reconstitution, molarity, and dilution. Browser-only and RUO.">
+  <title>Peptide Calculator — Molecular Weight, pI, Reconstitution &amp; Molarity</title>
+  <meta name="description" content="Free peptide calculator for molecular weight, pI, net charge, reconstitution, molarity, and C₁V₁ dilution. Browser-based, open source, and RUO.">
   <link rel="canonical" href="https://dchemgroup.github.io/dchemi-peptide-calculator/">
   <meta name="author" content="DCHEMI">
-  <meta name="robots" content="index, follow">
+  <meta name="publisher" content="DCHEMI">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-snippet:-1">
   <meta name="theme-color" content="#0b3d32">
   <meta name="color-scheme" content="light">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DCHEMI Research Tools">
+  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://dchemgroup.github.io/dchemi-peptide-calculator/">
-  <meta property="og:title" content="Peptide &amp; Solution Calculator — DCHEMI">
-  <meta property="og:description" content="Calculate peptide molecular weight, estimated pI, net charge, reconstitution volumes, molarity, and dilutions in one precise, local-first workbench.">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Peptide &amp; Solution Calculator — DCHEMI">
-  <meta name="twitter:description" content="A zero-dependency, browser-only calculator for peptide properties and solution preparation. For Research Use Only.">
+  <meta property="og:title" content="Peptide Calculator — Molecular Weight, pI, Reconstitution &amp; Molarity">
+  <meta property="og:description" content="Free peptide calculator for molecular weight, pI, net charge, reconstitution, molarity, and C₁V₁ dilution. Browser-based, open source, and RUO.">
+  <meta property="og:image" content="https://dchemgroup.github.io/dchemi-peptide-calculator/og-image.png">
+  <meta property="og:image:secure_url" content="https://dchemgroup.github.io/dchemi-peptide-calculator/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DCHEMI Peptide &amp; Solution Calculator — molecular weight, pI, reconstitution, and molarity">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Peptide Calculator — Molecular Weight, pI, Reconstitution &amp; Molarity">
+  <meta name="twitter:description" content="Free peptide calculator for molecular weight, pI, net charge, reconstitution, molarity, and C₁V₁ dilution. Browser-based, open source, and RUO.">
+  <meta name="twitter:image" content="https://dchemgroup.github.io/dchemi-peptide-calculator/og-image.png">
+  <meta name="twitter:image:alt" content="DCHEMI Peptide &amp; Solution Calculator — molecular weight, pI, reconstitution, and molarity">
+
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23083d32'/%3E%3Cpath d='M19 22l13-7 13 7v19l-13 7-13-7z' fill='none' stroke='%23d8f180' stroke-width='3.5'/%3E%3Ccircle cx='19' cy='22' r='4' fill='%23d8f180'/%3E%3Ccircle cx='45' cy='22' r='4' fill='%2379c9aa'/%3E%3Ccircle cx='32' cy='41' r='4' fill='%23d8f180'/%3E%3C/svg%3E">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="LLMs.txt — machine-readable tool summary">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml" title="XML sitemap">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Peptide & Solution Calculator",
-      "description": "An open-source, browser-based calculator for peptide average molecular weight, estimated isoelectric point, net charge, reconstitution, molarity, and C1V1 dilution.",
-      "applicationCategory": "ScienceApplication",
-      "operatingSystem": "Any modern browser",
-      "browserRequirements": "Requires JavaScript",
-      "isAccessibleForFree": true,
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "license": "https://opensource.org/licenses/MIT",
-      "creator": {
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
         "@type": "Organization",
+        "@id": "https://dchemi.com/#organization",
         "name": "DCHEMI",
-        "url": "https://dchemi.com"
+        "url": "https://dchemi.com",
+        "description": "DCHEMI provides peptide and biochemical reference information and research-use materials for laboratory science.",
+        "sameAs": [
+          "https://github.com/dchemgroup"
+        ],
+        "knowsAbout": [
+          "Peptide chemistry",
+          "Peptide synthesis",
+          "Biochemistry",
+          "Analytical reference standards",
+          "Laboratory research"
+        ]
+      },
+      {
+        "@type": [
+          "SoftwareApplication",
+          "WebApplication"
+        ],
+        "@id": "https://dchemgroup.github.io/dchemi-peptide-calculator/#software",
+        "name": "Peptide & Solution Calculator",
+        "alternateName": [
+          "Peptide Calculator",
+          "Molecular Weight Calculator",
+          "pI Calculator",
+          "Peptide Reconstitution Calculator",
+          "Molarity and Dilution Calculator"
+        ],
+        "url": "https://dchemgroup.github.io/dchemi-peptide-calculator/",
+        "description": "A free, open-source, browser-based calculator for peptide average molecular weight, molecular formula, estimated pI, net charge at pH 7.4, GRAVY, reconstitution, molarity, and C1V1 dilution.",
+        "applicationCategory": "ScienceApplication",
+        "applicationSubCategory": "Biochemistry, Peptide Synthesis",
+        "operatingSystem": "Any modern web browser",
+        "browserRequirements": "JavaScript enabled",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Peptide sequence parser for the 20 standard amino acids",
+          "Average molecular weight with (n-1) x 18.01528 Da dehydration correction",
+          "Molecular formula from amino-acid elemental composition",
+          "Estimated isoelectric point (pI) by bisection over pH 0-14",
+          "Net charge at physiological pH 7.4 using terminal and side-chain pKa values",
+          "Kyte-Doolittle GRAVY and hydrophobic residue fraction",
+          "Laboratory handling and solubility guidance",
+          "Lyophilized peptide reconstitution in mg/mL and mM",
+          "Working dilution volumes in microliters",
+          "Molarity and required solid mass calculator",
+          "C1V1 = C2V2 four-variable dilution solver",
+          "Copyable plain-text calculation report",
+          "Client-side processing with no sequence upload"
+        ],
+        "softwareVersion": "1.2.0",
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "inLanguage": "en",
+        "license": "https://opensource.org/licenses/MIT",
+        "keywords": "peptide calculator, molecular weight calculator, pI calculator, net charge calculator, reconstitution calculator, molarity calculator, dilution calculator, peptide properties, biochemistry tool",
+        "creator": {
+          "@id": "https://dchemi.com/#organization"
+        },
+        "publisher": {
+          "@id": "https://dchemi.com/#organization"
+        },
+        "maintainer": {
+          "@id": "https://dchemi.com/#organization"
+        },
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "Laboratory researchers, biochemists, and students"
+        },
+        "mainEntityOfPage": "https://dchemgroup.github.io/dchemi-peptide-calculator/",
+        "softwareHelp": {
+          "@type": "CreativeWork",
+          "url": "https://dchemgroup.github.io/dchemi-peptide-calculator/#faq"
+        },
+        "sameAs": [
+          "https://github.com/dchemgroup/dchemi-peptide-calculator"
+        ],
+        "subjectOf": {
+          "@id": "https://dchemgroup.github.io/dchemi-peptide-calculator/#faq"
+        },
+        "citation": "Kyte J, Doolittle RF. A simple method for displaying the hydropathic character of a protein. Journal of Molecular Biology. 1982;157(1):105-132."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://dchemgroup.github.io/dchemi-peptide-calculator/#faq",
+        "url": "https://dchemgroup.github.io/dchemi-peptide-calculator/#faq",
+        "name": "Peptide calculator and laboratory FAQ",
+        "description": "Practical answers about peptide reconstitution, concentration conversion, hydrophobic peptide handling, pI estimation, and model scope.",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "mainEntityOfPage": "https://dchemgroup.github.io/dchemi-peptide-calculator/",
+        "about": {
+          "@id": "https://dchemgroup.github.io/dchemi-peptide-calculator/#software"
+        },
+        "publisher": {
+          "@id": "https://dchemi.com/#organization"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I reconstitute a lyophilized peptide?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Weigh the lyophilized peptide and add solvent to reach a known stock concentration in mg/mL. Convert that stock to mM using the peptide's average molecular weight: mM = (mg/mL ÷ MW) × 1000. To prepare a working solution, use C₁V₁ = C₂V₂ to calculate the stock volume and diluent volume. Example: 5 mg in 1 mL gives 5 mg/mL; at 1,046.18 g/mol this is approximately 4.779 mM. Confirm peptide content, solubility, and buffer compatibility for each lot."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I convert peptide concentration from mg/mL to µM?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use µM = (mg/mL ÷ MW in g/mol) × 1,000,000. For example, 1 mg/mL of a peptide with MW 1,000 g/mol is 1,000 µM, which is 1 mM. The molarity and reconstitution calculators perform this conversion automatically and return mass, volume, and dilution values in the selected units."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should I dissolve a hydrophobic peptide?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Test a small aliquot first. For a hydrophobic peptide, consider DMSO, DMF, or 30–50% acetic acid for the stock, then dilute into aqueous buffer. Keep the final organic solvent concentration at or below 5–10% for most assays unless your protocol validates otherwise. Confirm compatibility with the assay and avoid assumptions about solubility."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why can the estimated pI differ from an experimentally measured pI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This tool uses standard aqueous pKa approximations for the N-terminus, C-terminus, Asp, Glu, Cys, Tyr, His, Lys, and Arg. In a real peptide, pKa values shift with neighboring residues, ionic strength, temperature, metal ions, and post-translational modifications. Treat the calculated pI as a screening estimate and confirm it with isoelectric focusing or another validated method."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this calculator model disulfide bonds, amidation, or non-natural amino acids?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It models unmodified, linear peptides built from the 20 standard amino acids. It does not account for disulfide bonds, cyclization, C-terminal amidation, N-terminal acetylation, phosphorylation, D-amino acids, non-natural residues, counterions, or formulation excipients. Use a modification-aware tool for those cases."
+            }
+          }
+        ]
       }
-    }
+    ]
+  }
   </script>
 </head>
-<body id="top">
+<body id="top" data-app-version="1.2.0">
   <a class="skip-link" href="#main">Skip to calculator</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Peptide and Solution Calculator home">
+      <a class="brand" href="#top">
         <svg class="brand-mark" viewBox="0 0 42 42" aria-hidden="true">
           <rect x="1" y="1" width="40" height="40" rx="12" fill="currentColor"/>
           <path d="M12 15.5l9-5 9 5v11l-9 5-9-5z" fill="none" stroke="#d8f180" stroke-width="2.1"/>
@@ -67,6 +219,7 @@
         <a href="#peptide">Peptide</a>
         <a href="#solution-math">Solution math</a>
         <a href="#methods">Methods</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
       <a class="header-external" href="https://dchemi.com" target="_blank" rel="noopener">
@@ -84,7 +237,7 @@
           <div class="hero-copy">
             <p class="eyebrow"><span class="eyebrow-dot"></span>Open source <span class="eyebrow-sep"></span> Local-first <span class="eyebrow-sep"></span> RUO</p>
             <h1 id="hero-title">Peptide &amp; Solution <span class="hero-emphasis">Calculator</span></h1>
-            <p class="hero-lead">A precise bench companion for peptide molecular weight, estimated pI, net charge, reconstitution, and everyday solution math. No accounts. No uploads. No dependencies.</p>
+            <p class="hero-lead"><strong>Peptide calculator</strong> for average molecular weight, estimated pI, net charge at pH 7.4, reconstitution, molarity, and C₁V₁ dilution. A precise, browser-based workbench with no accounts, uploads, or dependencies.</p>
             <div class="hero-actions">
               <a class="button button-primary" href="#peptide">
                 Open the workbench
@@ -143,8 +296,8 @@
         <div class="section-heading">
           <p class="section-index"><span>01</span>Peptide workbench</p>
           <div>
-            <h2 id="peptide-heading">From sequence to solution.</h2>
-            <p>Enter a standard one-letter sequence. We derive composition, mass, charge, and handling notes, then carry the molecular weight into your reconstitution workflow.</p>
+            <h2 id="peptide-heading">Peptide molecular weight, pI, and charge.</h2>
+            <p>Enter a standard one-letter sequence to calculate average molecular weight, molecular formula, estimated pI, net charge at pH 7.4, GRAVY, and handling guidance. The same molecular weight carries into reconstitution below.</p>
           </div>
         </div>
 
@@ -168,15 +321,18 @@
           <div class="example-block">
             <span class="example-label">Try a research peptide</span>
             <div class="example-grid">
-              <button class="example-button" type="button" data-sequence="DRVYIHPF" data-name="Angiotensin II" aria-label="Load Angiotensin II example, sequence D R V Y I H P F">
+              <button class="example-button" type="button" data-sequence="DRVYIHPF" data-name="Angiotensin II">
+                <span class="sr-only">Load example: </span>
                 <span class="example-name">Angiotensin II</span>
                 <span class="example-seq">DRVYIHPF</span>
               </button>
-              <button class="example-button" type="button" data-sequence="RPPGFSPFR" data-name="Bradykinin" aria-label="Load Bradykinin example, sequence R P P G F S P F R">
+              <button class="example-button" type="button" data-sequence="RPPGFSPFR" data-name="Bradykinin">
+                <span class="sr-only">Load example: </span>
                 <span class="example-name">Bradykinin</span>
                 <span class="example-seq">RPPGFSPFR</span>
               </button>
-              <button class="example-button" type="button" data-sequence="YGGFL" data-name="Leu-enkephalin" aria-label="Load Leu-enkephalin example, sequence Y G G F L">
+              <button class="example-button" type="button" data-sequence="YGGFL" data-name="Leu-enkephalin">
+                <span class="sr-only">Load example: </span>
                 <span class="example-name">Leu-enkephalin</span>
                 <span class="example-seq">YGGFL</span>
               </button>
@@ -383,8 +539,8 @@
         <div class="section-heading">
           <p class="section-index"><span>02</span>Solution math</p>
           <div>
-            <h2 id="math-heading">Weigh, dilute, repeat.</h2>
-            <p>Two fast checks for the bench: mass from molarity, and any missing term in C₁V₁ = C₂V₂. Unit conversions are handled for you.</p>
+            <h2 id="math-heading">Molarity and C₁V₁ dilution calculators.</h2>
+            <p>Convert a target concentration and volume into the mass to weigh, or solve any missing term in C₁V₁ = C₂V₂. Concentration and volume unit conversions are handled automatically.</p>
           </div>
         </div>
 
@@ -526,10 +682,10 @@
     <section class="methods-section" id="methods" aria-labelledby="methods-heading">
       <div class="container">
         <div class="section-heading methods-heading">
-          <p class="section-index"><span>03</span>Methods &amp; scope</p>
+          <p class="section-index"><span>03</span>Methodology &amp; constants</p>
           <div>
-            <h2 id="methods-heading">Transparent by design.</h2>
-            <p>Every number on this page is derived from the formulas below, using a fixed set of standard residue parameters. No black boxes.</p>
+            <h2 id="methods-heading">Calculation methodology &amp; reference constants.</h2>
+            <p>Every result is derived from the static formulas and constants below. The model is limited to unmodified linear peptides built from the 20 standard amino acids, so the assumptions are visible to researchers and machine readers alike.</p>
           </div>
         </div>
 
@@ -543,43 +699,117 @@
           <article class="method-card">
             <span class="method-number">02</span>
             <h3>Charge &amp; isoelectric point</h3>
-            <p>Henderson–Hasselbalch contributions are summed for the termini and ionizable side chains. The pI is found by bisection over pH 0–14.</p>
+            <p>Henderson–Hasselbalch contributions are summed for the N-terminus, C-terminus, and ionizable side chains. pI is solved by bisection over pH 0–14.</p>
             <code class="method-formula">Z(pH) = Σ [1 / (1 + 10<sup>pH − pKa</sup>)] − Σ [1 / (1 + 10<sup>pKa − pH</sup>)]</code>
           </article>
           <article class="method-card">
             <span class="method-number">03</span>
-            <h3>Reconstitution &amp; dilution</h3>
-            <p>Stock concentration follows mass over volume. Working dilutions use the conservation of solute, with automatic unit conversion.</p>
+            <h3>Reconstitution, molarity &amp; dilution</h3>
+            <p>Stock concentration follows mass over volume. Working solutions conserve solute, so C₁V₁ = C₂V₂ applies after unit conversion.</p>
             <code class="method-formula">mM = (mg/mL ÷ MW) × 1000 &nbsp;·&nbsp; C₁V₁ = C₂V₂</code>
           </article>
         </div>
 
-        <div class="reference-grid">
-          <details class="reference-card" open>
-            <summary>
-              <span>pKa set used</span>
-              <span class="summary-icon" aria-hidden="true">+</span>
-            </summary>
-            <div class="reference-body">
-              <p>These are commonly cited aqueous pKa approximations for free amino acids and peptide termini. Local sequence context, ionic strength, and temperature can shift them.</p>
-              <div class="table-scroll">
-                <table>
-                  <caption class="sr-only">pKa values used by the peptide charge calculation</caption>
-                  <thead>
-                    <tr><th scope="col">Group</th><th scope="col">pKa</th><th scope="col">Group</th><th scope="col">pKa</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>N-terminus</td><td>9.69</td><td>C-terminus</td><td>2.34</td></tr>
-                    <tr><td>Asp (D)</td><td>3.65</td><td>Glu (E)</td><td>4.25</td></tr>
-                    <tr><td>Cys (C)</td><td>8.18</td><td>Tyr (Y)</td><td>10.07</td></tr>
-                    <tr><td>His (H)</td><td>6.00</td><td>Lys (K)</td><td>10.53</td></tr>
-                    <tr><td>Arg (R)</td><td>12.48</td><td></td><td></td></tr>
-                  </tbody>
-                </table>
-              </div>
+        <div class="reference-layout">
+          <article class="constants-panel" aria-labelledby="constants-heading">
+            <div class="panel-heading">
+              <p class="kicker">Reference data</p>
+              <h3 id="constants-heading">Standard amino-acid and pKa constants</h3>
+              <p>These are the exact average masses, ionizable-group pKa values, and Kyte–Doolittle hydropathy values used by the calculator.</p>
             </div>
-          </details>
+            <p class="table-hint">Tables scroll horizontally on narrow screens. All constants are present in the initial HTML.</p>
 
+            <h4 class="table-heading">Terminal pKa constants</h4>
+            <div class="table-scroll" role="region" tabindex="0" aria-label="Terminal pKa constants table">
+              <table class="terminal-table">
+                <caption class="sr-only">N-terminal and C-terminal pKa values used by the net charge calculation</caption>
+                <thead>
+                  <tr><th scope="col">Group</th><th scope="col">pKa</th><th scope="col">Charge behavior modeled</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">N-terminus</th><td>9.69</td><td>Positive when protonated</td></tr>
+                  <tr><th scope="row">C-terminus</th><td>2.34</td><td>Negative when deprotonated</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 class="table-heading">Amino-acid residue constants</h4>
+            <div class="table-scroll" role="region" tabindex="0" aria-label="Amino-acid residue constants table">
+              <table class="constants-table">
+                <caption class="sr-only">Standard average amino-acid free masses, residue masses, side-chain pKa values, and Kyte–Doolittle hydropathy values</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Residue</th>
+                    <th scope="col">Code</th>
+                    <th scope="col">Free AA formula</th>
+                    <th scope="col">M<sub>free</sub> (Da)</th>
+                    <th scope="col">M<sub>residue</sub> (Da)</th>
+                    <th scope="col">Side-chain <abbr title="negative logarithm of the acid dissociation constant">pKa</abbr></th>
+                    <th scope="col"><abbr title="Kyte–Doolittle hydropathy">KD</abbr></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Alanine</th><td>A</td><td>C3H7NO2</td><td>89.0932</td><td>71.0779</td><td>—</td><td>1.80</td></tr>
+                  <tr><th scope="row">Arginine</th><td>R</td><td>C6H14N4O2</td><td>174.2017</td><td>156.1864</td><td>12.48</td><td>−4.50</td></tr>
+                  <tr><th scope="row">Asparagine</th><td>N</td><td>C4H8N2O3</td><td>132.1184</td><td>114.1031</td><td>—</td><td>−3.50</td></tr>
+                  <tr><th scope="row">Aspartate</th><td>D</td><td>C4H7NO4</td><td>133.1032</td><td>115.0879</td><td>3.65</td><td>−3.50</td></tr>
+                  <tr><th scope="row">Cysteine</th><td>C</td><td>C3H7NO2S</td><td>121.1582</td><td>103.1429</td><td>8.18</td><td>2.50</td></tr>
+                  <tr><th scope="row">Glutamate</th><td>E</td><td>C5H9NO4</td><td>147.1299</td><td>129.1146</td><td>4.25</td><td>−3.50</td></tr>
+                  <tr><th scope="row">Glutamine</th><td>Q</td><td>C5H10N2O3</td><td>146.1451</td><td>128.1298</td><td>—</td><td>−3.50</td></tr>
+                  <tr><th scope="row">Glycine</th><td>G</td><td>C2H5NO2</td><td>75.0669</td><td>57.0516</td><td>—</td><td>−0.40</td></tr>
+                  <tr><th scope="row">Histidine</th><td>H</td><td>C6H9N3O2</td><td>155.1552</td><td>137.1399</td><td>6.00</td><td>−3.20</td></tr>
+                  <tr><th scope="row">Isoleucine</th><td>I</td><td>C6H13NO2</td><td>131.1736</td><td>113.1583</td><td>—</td><td>4.50</td></tr>
+                  <tr><th scope="row">Leucine</th><td>L</td><td>C6H13NO2</td><td>131.1736</td><td>113.1583</td><td>—</td><td>3.80</td></tr>
+                  <tr><th scope="row">Lysine</th><td>K</td><td>C6H14N2O2</td><td>146.1882</td><td>128.1729</td><td>10.53</td><td>−3.90</td></tr>
+                  <tr><th scope="row">Methionine</th><td>M</td><td>C5H11NO2S</td><td>149.2124</td><td>131.1971</td><td>—</td><td>1.90</td></tr>
+                  <tr><th scope="row">Phenylalanine</th><td>F</td><td>C9H11NO2</td><td>165.1900</td><td>147.1747</td><td>—</td><td>2.80</td></tr>
+                  <tr><th scope="row">Proline</th><td>P</td><td>C5H9NO2</td><td>115.1310</td><td>97.1157</td><td>—</td><td>−1.60</td></tr>
+                  <tr><th scope="row">Serine</th><td>S</td><td>C3H7NO3</td><td>105.0930</td><td>87.0777</td><td>—</td><td>−0.80</td></tr>
+                  <tr><th scope="row">Threonine</th><td>T</td><td>C4H9NO3</td><td>119.1197</td><td>101.1044</td><td>—</td><td>−0.70</td></tr>
+                  <tr><th scope="row">Tryptophan</th><td>W</td><td>C11H12N2O2</td><td>204.2262</td><td>186.2109</td><td>—</td><td>−0.90</td></tr>
+                  <tr><th scope="row">Tyrosine</th><td>Y</td><td>C9H11NO3</td><td>181.1894</td><td>163.1741</td><td>10.07</td><td>−1.30</td></tr>
+                  <tr><th scope="row">Valine</th><td>V</td><td>C5H11NO2</td><td>117.1469</td><td>99.1316</td><td>—</td><td>4.20</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note"><strong>How to read this table:</strong> free amino-acid masses are standard average masses in daltons. Residue mass = free mass − 18.01528 Da. A dash in the pKa column means the side chain is treated as non-ionizable. Hydrophobic fraction counts only residues with KD &gt; 0 (A, C, F, I, L, M, V). pKa values are common aqueous approximations and can shift with sequence context, ionic strength, and temperature.</p>
+          </article>
+
+          <aside class="formula-panel" aria-labelledby="equations-heading">
+            <p class="kicker kicker-light">Equations implemented</p>
+            <h3 id="equations-heading">Formulas and calculation order</h3>
+            <dl class="formula-definitions">
+              <div class="formula-item">
+                <dt>Average molecular weight</dt>
+                <dd><code>MW<sub>avg</sub> = Σ M<sub>free AA</sub> − (n − 1) × 18.01528 Da</code><p>Each peptide bond removes one water molecule from the summed free-amino-acid mass.</p></dd>
+              </div>
+              <div class="formula-item">
+                <dt>Molecular formula</dt>
+                <dd><code>H = Σ H<sub>free</sub> − 2(n − 1) &nbsp;·&nbsp; O = Σ O<sub>free</sub> − (n − 1)</code><p>Carbon, nitrogen, and sulfur are summed without dehydration; hydrogen and oxygen are corrected for peptide bonds.</p></dd>
+              </div>
+              <div class="formula-item">
+                <dt>Net charge</dt>
+                <dd><code>Z(pH) = Σ [1 / (1 + 10<sup>pH − pKa</sup>)] − Σ [1 / (1 + 10<sup>pKa − pH</sup>)]</code><p>Positive groups: N-terminus, His, Lys, Arg. Negative groups: C-terminus, Asp, Glu, Cys, Tyr.</p></dd>
+              </div>
+              <div class="formula-item">
+                <dt>Isoelectric point</dt>
+                <dd><code>Z(pI) = 0; bisection on pH ∈ [0, 14], 90 iterations</code><p>The estimated pI is the pH where the modeled net charge changes sign.</p></dd>
+              </div>
+              <div class="formula-item">
+                <dt>Stock and working dilution</dt>
+                <dd><code>c<sub>stock</sub> = m / V<sub>solvent</sub> &nbsp;·&nbsp; V<sub>stock</sub> = c<sub>target</sub>V<sub>total</sub> / c<sub>stock</sub></code><p>Diluent volume = total volume − stock volume. Concentrations are normalized before unit conversion.</p></dd>
+              </div>
+              <div class="formula-item">
+                <dt>Molarity and C₁V₁ = C₂V₂</dt>
+                <dd><code>mass = C × V × MW &nbsp;·&nbsp; C₁V₁ = C₂V₂</code><p>Molarity is converted to mol/L and volume to liters; the selected unknown is returned in its chosen unit.</p></dd>
+              </div>
+            </dl>
+            <p class="reference-brand">For peptide reference materials, technical documentation, and analytical resources, visit <a href="https://dchemi.com" target="_blank" rel="noopener">DCHEMI</a>.</p>
+            <p class="method-version">Version 1.2.0 · Last reviewed <time datetime="2026-12-03">3 December 2026</time></p>
+          </aside>
+        </div>
+
+        <div class="reference-grid method-notes">
           <details class="reference-card">
             <summary>
               <span>Handling heuristics</span>
@@ -612,13 +842,59 @@
         </div>
       </div>
     </section>
+
+    <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-index"><span>04</span>Research FAQ</p>
+          <div>
+            <h2 id="faq-heading">Practical laboratory FAQ.</h2>
+            <p>Static answers for common peptide calculation and handling questions. These are general research starting points, not lot-specific instructions or clinical guidance.</p>
+          </div>
+        </div>
+
+        <div class="faq-grid">
+          <article class="faq-item" id="faq-reconstitution">
+            <span class="faq-number">01</span>
+            <h3>How do I reconstitute a lyophilized peptide?</h3>
+            <p>Weigh the lyophilized peptide and add solvent to reach a known stock concentration in mg/mL. Convert that stock to mM using the peptide's average molecular weight: mM = (mg/mL ÷ MW) × 1000. To prepare a working solution, use C₁V₁ = C₂V₂ to calculate the stock volume and diluent volume. Example: 5 mg in 1 mL gives 5 mg/mL; at 1,046.18 g/mol this is approximately 4.779 mM. Confirm peptide content, solubility, and buffer compatibility for each lot.</p>
+          </article>
+
+          <article class="faq-item" id="faq-unit-conversion">
+            <span class="faq-number">02</span>
+            <h3>How do I convert peptide concentration from mg/mL to µM?</h3>
+            <p>Use µM = (mg/mL ÷ MW in g/mol) × 1,000,000. For example, 1 mg/mL of a peptide with MW 1,000 g/mol is 1,000 µM, which is 1 mM. The molarity and reconstitution calculators perform this conversion automatically and return mass, volume, and dilution values in the selected units.</p>
+          </article>
+
+          <article class="faq-item" id="faq-hydrophobic">
+            <span class="faq-number">03</span>
+            <h3>How should I dissolve a hydrophobic peptide?</h3>
+            <p>Test a small aliquot first. For a hydrophobic peptide, consider DMSO, DMF, or 30–50% acetic acid for the stock, then dilute into aqueous buffer. Keep the final organic solvent concentration at or below 5–10% for most assays unless your protocol validates otherwise. Confirm compatibility with the assay and avoid assumptions about solubility.</p>
+          </article>
+
+          <article class="faq-item" id="faq-pi">
+            <span class="faq-number">04</span>
+            <h3>Why can the estimated pI differ from an experimentally measured pI?</h3>
+            <p>This tool uses standard aqueous pKa approximations for the N-terminus, C-terminus, Asp, Glu, Cys, Tyr, His, Lys, and Arg. In a real peptide, pKa values shift with neighboring residues, ionic strength, temperature, metal ions, and post-translational modifications. Treat the calculated pI as a screening estimate and confirm it with isoelectric focusing or another validated method.</p>
+          </article>
+
+          <article class="faq-item faq-item-wide" id="faq-modifications">
+            <span class="faq-number">05</span>
+            <h3>Does this calculator model disulfide bonds, amidation, or non-natural amino acids?</h3>
+            <p>No. It models unmodified, linear peptides built from the 20 standard amino acids. It does not account for disulfide bonds, cyclization, C-terminal amidation, N-terminal acetylation, phosphorylation, D-amino acids, non-natural residues, counterions, or formulation excipients. Use a modification-aware tool for those cases.</p>
+          </article>
+        </div>
+
+        <p class="faq-note"><strong>Research use only.</strong> These answers are educational and do not replace a certificate of analysis, validated laboratory method, or institutional safety review.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
         <div class="footer-intro">
-          <a class="brand brand-footer" href="#top" aria-label="Back to the top of Peptide and Solution Calculator">
+          <a class="brand brand-footer" href="#top">
             <svg class="brand-mark" viewBox="0 0 42 42" aria-hidden="true">
               <rect x="1" y="1" width="40" height="40" rx="12" fill="currentColor"/>
               <path d="M12 15.5l9-5 9 5v11l-9 5-9-5z" fill="none" stroke="#d8f180" stroke-width="2.1"/>
@@ -630,9 +906,10 @@
               <span class="brand-name">Peptide &amp; Solution Calculator</span>
               <span class="brand-sub">A DCHEMI research tool</span>
             </span>
+            <span class="sr-only">Back to top</span>
           </a>
-          <p class="footer-description">A zero-dependency, local-first calculator for peptide property estimation and solution preparation. Built for the bench, shared openly with the research community.</p>
-          <p class="footer-status"><span aria-hidden="true"></span>No accounts · No uploads · No telemetry</p>
+          <p class="footer-description">A free, open-source peptide calculator for molecular weight, pI, charge, reconstitution, molarity, and dilution. Built for the bench and shared openly with the research community.</p>
+          <p class="footer-status"><span aria-hidden="true"></span>v1.2.0 · No accounts · No uploads · No telemetry</p>
         </div>
 
         <nav class="footer-links" aria-label="Footer navigation">
@@ -642,11 +919,14 @@
             <a href="#peptide">Reconstitution</a>
             <a href="#solution-math">Molarity</a>
             <a href="#solution-math">Dilution</a>
+            <a href="#faq">Laboratory FAQ</a>
           </div>
           <div>
             <p class="footer-heading">Project</p>
             <a href="#methods">Methods</a>
             <a href="README.md">Documentation</a>
+            <a href="llms.txt">LLMs.txt</a>
+            <a href="sitemap.xml">Sitemap</a>
             <a href="LICENSE">MIT License</a>
             <a href="https://github.com/dchemgroup/dchemi-peptide-calculator" target="_blank" rel="noopener">GitHub Repository ↗</a>
             <a href="#top">Back to top</a>

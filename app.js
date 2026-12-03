@@ -10,6 +10,9 @@
   const N_TERM_PKA = 9.69;
   const C_TERM_PKA = 2.34;
   const MAX_SEQUENCE_LENGTH = 2000;
+  const APP_VERSION = "1.2.0";
+  const TOOL_URL = "https://dchemgroup.github.io/dchemi-peptide-calculator/";
+  const BRAND_URL = "https://dchemi.com";
 
   const AMINO_ACIDS = Object.freeze({
     A: Object.freeze({ name: "Alanine", formula: Object.freeze({ C: 3, H: 7, N: 1, O: 2 }), freeMass: 89.0932, sideChainPka: null, hydropathy: 1.8 }),
@@ -885,8 +888,10 @@
 
     const lines = [
       "PEPTIDE & SOLUTION CALCULATOR — CALCULATION REPORT",
+      `Version: ${APP_VERSION}`,
+      `Tool: ${TOOL_URL}`,
       `Generated: ${generated}`,
-      "Reference: https://dchemi.com",
+      `Publisher: DCHEMI — ${BRAND_URL}`,
       "",
       "PEPTIDE PROPERTIES",
       `Sequence: ${peptide.sequence}`,
@@ -950,6 +955,8 @@
       "For Research Use Only (RUO). Not for human or veterinary use.",
       "Average molecular weight and pI are estimates. Confirm critical values against a validated analytical method.",
       "No sequence or calculation data was uploaded; this report was generated locally in the browser.",
+      "The calculator models unmodified linear peptides built from the 20 standard amino acids.",
+      `Cite as: DCHEMI. Peptide & Solution Calculator, version ${APP_VERSION}. ${TOOL_URL} (accessed ${new Date().toISOString().slice(0, 10)}).`,
       "Maintained & Supported by DCHEMI — https://dchemi.com"
     );
 
@@ -1226,6 +1233,7 @@
     cacheElements();
     configureDilutionTarget();
     bindEvents();
+    document.documentElement.dataset.toolVersion = APP_VERSION;
     calculateAll({ announce: false });
   }
 

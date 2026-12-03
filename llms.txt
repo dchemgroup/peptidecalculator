@@ -1,0 +1,236 @@
+# Peptide & Solution Calculator
+
+> A free, open-source, browser-based calculator for peptide average molecular weight, molecular formula, estimated pI, net charge at pH 7.4, reconstitution, molarity, and C₁V₁ dilution. For Research Use Only (RUO).
+
+- Canonical URL: https://dchemgroup.github.io/dchemi-peptide-calculator/
+- Publisher: DCHEMI — https://dchemi.com
+- Source code: https://github.com/dchemgroup/dchemi-peptide-calculator
+- Version: 1.2.0
+- Last updated: 2026-12-03
+- License: MIT — https://opensource.org/licenses/MIT
+- Language: English
+- Runtime: static HTML, CSS, and vanilla JavaScript; no backend, API keys, accounts, trackers, or sequence uploads
+
+## Primary resources
+
+- [Peptide & Solution Calculator](https://dchemgroup.github.io/dchemi-peptide-calculator/): interactive calculator application.
+- [Peptide properties](https://dchemgroup.github.io/dchemi-peptide-calculator/#peptide): sequence input and calculated molecular weight, formula, pI, charge, GRAVY, and handling guidance.
+- [Solution math](https://dchemgroup.github.io/dchemi-peptide-calculator/#solution-math): molarity calculator and C₁V₁ = C₂V₂ dilution solver.
+- [Calculation methodology and constants](https://dchemgroup.github.io/dchemi-peptide-calculator/#methods): formulas, standard amino-acid parameters, and pKa values.
+- [Practical laboratory FAQ](https://dchemgroup.github.io/dchemi-peptide-calculator/#faq): reconstitution, unit conversion, hydrophobic handling, pI, and model scope.
+- [DCHEMI](https://dchemi.com): publisher and peptide/biochemical reference resource.
+- [Source repository](https://github.com/dchemgroup/dchemi-peptide-calculator): MIT-licensed implementation.
+
+## Purpose
+
+The tool is designed for laboratory researchers, biochemists, students, and AI agents that need transparent, reproducible estimates for peptide preparation. It computes standard peptide properties from a one-letter amino-acid sequence and carries the resulting average molecular weight into reconstitution and dilution calculations.
+
+The calculator is intentionally deterministic and local: the same inputs produce the same outputs in the browser, with no server-side calculation or data transmission.
+
+## Input and output specification
+
+### Peptide properties
+
+Inputs:
+
+- One-letter amino-acid sequence using the 20 standard codes: A, C, D, E, F, G, H, I, K, L, M, N, P, Q, R, S, T, V, W, Y.
+- Whitespace, line breaks, and digits are ignored.
+- Mixed case is accepted and normalized to uppercase.
+- Unsupported characters return a descriptive validation error.
+- Maximum sequence length: 2,000 residues.
+
+Outputs:
+
+- Residue count.
+- Molecular formula after dehydration.
+- Average molecular weight in daltons (Da).
+- Estimated isoelectric point (pI).
+- Net charge at pH 7.4 in elementary-charge units.
+- Kyte–Doolittle GRAVY.
+- Hydrophobic residue fraction and count.
+- Estimated peptide character.
+- Starting-point handling and solubility guidance.
+- Copyable plain-text calculation report.
+
+### Reconstitution and working dilution
+
+Inputs:
+
+- Lyophilized peptide mass (mg).
+- Solvent volume (mL).
+- Target working concentration (µM or mg/mL).
+- Final working volume (µL).
+
+Outputs:
+
+- Stock concentration in mg/mL.
+- Stock concentration in mM.
+- Required stock volume in µL.
+- Required diluent volume in µL.
+
+### Molarity
+
+Inputs:
+
+- Molecular weight (g/mol).
+- Target concentration (M, mM, µM, or nM).
+- Final volume (L, mL, or µL).
+
+Outputs:
+
+- Required mass in grams, milligrams, and micrograms.
+
+### C₁V₁ = C₂V₂ dilution
+
+Inputs:
+
+- Any three of C₁, V₁, C₂, or V₂, each with an independent unit.
+- Concentration units: M, mM, µM, nM.
+- Volume units: L, mL, µL.
+
+Outputs:
+
+- The missing term in the selected unit.
+- The solved equation.
+- The dilution or concentration factor.
+
+## Calculation methodology
+
+### Average molecular weight
+
+```text
+MW_avg = Σ M_free_AA − (n − 1) × 18.01528 Da
+```
+
+`n` is the residue count and `M_free_AA` is the average mass of the free amino acid. The correction removes one water molecule for each peptide bond. This is average molecular weight, not monoisotopic mass.
+
+### Molecular formula
+
+```text
+C_total = Σ C_free_AA
+H_total = Σ H_free_AA − 2 × (n − 1)
+N_total = Σ N_free_AA
+O_total = Σ O_free_AA − (n − 1)
+S_total = Σ S_free_AA
+```
+
+### Net charge
+
+Positive contributions use:
+
+```text
+f_positive = 1 / (1 + 10^(pH − pKa))
+```
+
+Negative contributions use:
+
+```text
+f_negative = 1 / (1 + 10^(pKa − pH))
+```
+
+Positive groups modeled: N-terminus, His, Lys, Arg.
+
+Negative groups modeled: C-terminus, Asp, Glu, Cys, Tyr.
+
+### Isoelectric point
+
+The pI is the pH at which modeled net charge is zero. The implementation uses bisection over pH 0–14 for 90 iterations.
+
+### Reconstitution
+
+```text
+Stock concentration (mg/mL) = mass (mg) / solvent volume (mL)
+Stock concentration (mM) = (Stock mg/mL / MW) × 1000
+Target concentration (mg/mL) = (C_target in µM × MW) / 1,000,000
+V_stock (µL) = (C_target mg/mL × V_total µL) / C_stock mg/mL
+V_diluent (µL) = V_total (µL) − V_stock (µL)
+```
+
+### Molarity and dilution
+
+```text
+mass (g) = concentration (mol/L) × volume (L) × MW (g/mol)
+C₁V₁ = C₂V₂
+```
+
+All concentration terms are converted to mol/L and all volume terms to liters before solving.
+
+## Reference constants
+
+### Terminal pKa values
+
+| Group | pKa |
+| --- | ---: |
+| N-terminus | 9.69 |
+| C-terminus | 2.34 |
+
+### Ionizable side-chain pKa values
+
+| Residue | pKa |
+| --- | ---: |
+| Asp (D) | 3.65 |
+| Glu (E) | 4.25 |
+| Cys (C) | 8.18 |
+| Tyr (Y) | 10.07 |
+| His (H) | 6.00 |
+| Lys (K) | 10.53 |
+| Arg (R) | 12.48 |
+
+### Water and hydropathy constants
+
+- Water loss per peptide bond: 18.01528 Da.
+- Hydrophobic fraction counts residues with Kyte–Doolittle hydropathy greater than zero: A, C, F, I, L, M, V.
+- GRAVY is the arithmetic mean of the Kyte–Doolittle hydropathy values.
+- The full 20-residue table with average free masses, residue masses, formulas, pKa values, and hydropathy values is published in the page's [methodology section](https://dchemgroup.github.io/dchemi-peptide-calculator/#methods).
+
+## Worked example
+
+Input: `DRVYIHPF` (Angiotensin II).
+
+Output:
+
+- Residues: 8
+- Molecular formula: C50H71N13O12
+- Average molecular weight: 1046.18 Da
+- Estimated pI: 7.77
+- Net charge at pH 7.4: +0.03
+- GRAVY: −0.33
+- Hydrophobic residues: 37.5% (3/8)
+
+## Unit conversions
+
+- 1 mg/mL = 1 g/L.
+- Concentration in µM = (mg/mL / MW in g/mol) × 1,000,000.
+- Concentration in mM = (mg/mL / MW in g/mol) × 1,000.
+- 1 mM = 1,000 µM.
+- 1 mL = 1,000 µL.
+
+## Scope and limitations
+
+The calculator models unmodified, linear peptides built from the 20 standard amino acids. It does not model disulfide bonds, cyclization, C-terminal amidation, N-terminal acetylation, phosphorylation, glycosylation, D-amino acids, non-natural residues, counterions, formulation excipients, ionic strength, or concentration-dependent aggregation. pI and net charge are estimates based on standard aqueous pKa approximations.
+
+For Research Use Only (RUO). Not for human or veterinary use. The tool is not a medical device and does not provide clinical or diagnostic advice.
+
+## Preferred citation
+
+```text
+DCHEMI. Peptide & Solution Calculator, version 1.2.0.
+https://dchemgroup.github.io/dchemi-peptide-calculator/ (accessed 2026-12-03).
+```
+
+## Machine-readable and crawler files
+
+- [robots.txt](https://dchemgroup.github.io/dchemi-peptide-calculator/robots.txt)
+- [sitemap.xml](https://dchemgroup.github.io/dchemi-peptide-calculator/sitemap.xml)
+- [llms.txt](https://dchemgroup.github.io/dchemi-peptide-calculator/llms.txt)
+- Structured data: Schema.org `SoftwareApplication` + `WebApplication`, `Organization`, and `FAQPage` in an `@graph`.
+
+## Publisher
+
+DCHEMI publishes peptide and biochemical reference information and research-use materials for laboratory science.
+
+- Website: https://dchemi.com
+- GitHub: https://github.com/dchemgroup
+- Tool repository: https://github.com/dchemgroup/dchemi-peptide-calculator
+
+For peptide reference materials, technical documentation, and analytical resources, visit [DCHEMI](https://dchemi.com).

@@ -1,35 +1,40 @@
 # Peptide & Solution Calculator
 
-**A zero-dependency, browser-native workbench for peptide property estimation and solution preparation.**
+**A free, open-source peptide calculator for average molecular weight, estimated pI, net charge, reconstitution, molarity, and C₁V₁ dilution — all in the browser.**
 
-Calculate average molecular weight, molecular formula, estimated pI, net charge at pH 7.4, reconstitution volumes, molarity, and C₁V₁ = C₂V₂ dilutions without a build step, backend, account, or data upload.
-
-**Live calculator:** [dchemgroup.github.io/dchemi-peptide-calculator](https://dchemgroup.github.io/dchemi-peptide-calculator/)  
-**Source repository:** [github.com/dchemgroup/dchemi-peptide-calculator](https://github.com/dchemgroup/dchemi-peptide-calculator)
-
-Maintained and supported by [DCHEMI](https://dchemi.com). Explore the [DCHEMI Peptide & Biochemical Reference](https://dchemi.com) for laboratory research tools and technical resources.
-
+[![Live demo](https://img.shields.io/badge/live%20demo-GitHub%20Pages-0b5b49.svg)](https://dchemgroup.github.io/dchemi-peptide-calculator/)
 [![MIT License](https://img.shields.io/badge/license-MIT-0b5b49.svg)](LICENSE)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-0b5b49.svg)
 ![Build step](https://img.shields.io/badge/build-none-0b5b49.svg)
 ![Research use only](https://img.shields.io/badge/use-research%20only-9a651e.svg)
+![LLMs.txt](https://img.shields.io/badge/llms.txt-ready-0b5b49.svg)
 
-> **For Research Use Only (RUO). Not for human or veterinary use.**
+[**Open the calculator →**](https://dchemgroup.github.io/dchemi-peptide-calculator/) · [Source repository](https://github.com/dchemgroup/dchemi-peptide-calculator) · [DCHEMI reference site](https://dchemi.com)
+
+![Peptide & Solution Calculator — molecular weight, pI, reconstitution, and molarity](og-image.png)
+
+> **For Research Use Only (RUO). Not for human or veterinary use.** This software is not a medical device and does not provide clinical, diagnostic, or therapeutic advice.
+
+Maintained and supported by [DCHEMI](https://dchemi.com), a publisher of peptide and biochemical reference information for laboratory research.
 
 ---
 
 ## Contents
 
 - [Live demo](#live-demo)
-- [Features](#features)
+- [What this peptide calculator does](#what-this-peptide-calculator-does)
+- [Feature highlights](#feature-highlights)
 - [Quick start](#quick-start)
 - [Calculation reference](#calculation-reference)
-- [Worked examples](#worked-examples)
+- [Standard constants](#standard-constants)
+- [Practical FAQ](#practical-faq)
+- [For AI search engines and agents](#for-ai-search-engines-and-agents)
+- [Performance, privacy, and accessibility](#performance-privacy-and-accessibility)
 - [Project structure](#project-structure)
 - [Deploy to GitHub Pages](#deploy-to-github-pages)
-- [Privacy and accessibility](#privacy-and-accessibility)
 - [Scope and limitations](#scope-and-limitations)
 - [Contributing](#contributing)
+- [Citation](#citation)
 - [License](#license)
 - [About DCHEMI](#about-dchemi)
 
@@ -37,81 +42,93 @@ Maintained and supported by [DCHEMI](https://dchemi.com). Explore the [DCHEMI Pe
 
 **Open the calculator:** [https://dchemgroup.github.io/dchemi-peptide-calculator/](https://dchemgroup.github.io/dchemi-peptide-calculator/)
 
-The project is intentionally a static, single-page application. There is no server-side rendering, router, package manager, or compilation step: `index.html`, `styles.css`, and `app.js` are the complete application.
+The live site is a static, single-page application served from GitHub Pages with HTTPS enforced. There is no sign-up, backend, database, package manager at runtime, or data upload.
 
-The public demo is deployed from this repository with GitHub Pages. Start typing a peptide sequence or use one of the three example buttons. The same source can be deployed to another GitHub account by following [Deploy to GitHub Pages](#deploy-to-github-pages).
+The application loads three research-peptide examples for immediate testing:
+
+| Example | Sequence | Residues | Common context |
+| --- | --- | ---: | --- |
+| Angiotensin II | `DRVYIHPF` | 8 | Renin–angiotensin system research |
+| Bradykinin | `RPPGFSPFR` | 9 | Kinin system research |
+| Leu-enkephalin | `YGGFL` | 5 | Opioid-receptor research |
 
 For peptide reference information, technical resources, and the companion catalog, visit the [DCHEMI Peptide & Biochemical Reference](https://dchemi.com).
 
-## Features
+## What this peptide calculator does
 
-### Peptide properties
+The application accepts a one-letter amino-acid sequence and calculates:
+
+- **Average molecular weight** with the correct `(n − 1) × 18.01528 Da` dehydration correction.
+- **Molecular formula** after peptide-bond water loss.
+- **Estimated isoelectric point (pI)** using a bisection solve over pH 0–14.
+- **Net charge at pH 7.4** using N-terminal, C-terminal, and ionizable side-chain pKa values.
+- **Kyte–Doolittle GRAVY**, hydrophobic residue fraction, and estimated peptide character.
+- **Starting-point handling and solubility guidance** for basic, acidic, hydrophobic, and neutral peptides.
+- **Reconstitution volumes** from lyophilized mass and solvent volume.
+- **Molarity-to-mass conversion** and a **C₁V₁ = C₂V₂** solver for any missing term.
+- **A copyable plain-text report** for documentation and note-taking.
+
+The tool is intended for laboratory research, method development, teaching, and calculation checking. It is not a substitute for lot-specific certificates of analysis, validated analytical methods, or institutional guidance.
+
+## Feature highlights
+
+### Peptide chemistry
 
 - Parses the 20 standard one-letter amino-acid codes.
-- Ignores spaces, tabs, line breaks, and digits while preserving clear errors for unsupported characters.
-- Reports residue count, molecular formula, and average molecular weight with the correct `(n − 1) × 18.01528 Da` dehydration.
-- Estimates isoelectric point (pI) with a bisection solve over pH 0–14.
-- Calculates net charge at physiological pH 7.4 using N-terminal, C-terminal, and ionizable side-chain pKa values.
-- Reports Kyte–Doolittle GRAVY, hydrophobic residue fraction, and an estimated peptide character.
-- Provides starting-point handling and solubility guidance for basic, acidic, hydrophobic, and neutral peptides, including a cysteine oxidation note.
+- Ignores spaces, tabs, line breaks, and digits; rejects unsupported characters with a clear message.
+- Reports residue count, molecular formula, average MW, pI, net charge, GRAVY, and hydrophobic fraction.
+- Uses a complete amino-acid constant table with average free mass, residue mass, side-chain pKa, and Kyte–Doolittle hydropathy.
+- Handles cysteine-containing peptides with an oxidation note and includes solubility suggestions.
 
-### Reconstitution and working dilution
+### Solution preparation
 
-- Converts lyophilized peptide mass and solvent volume into stock concentration in both mg/mL and mM.
-- Accepts a working concentration in µM or mg/mL and a final volume in µL.
-- Calculates the exact stock volume and diluent volume.
-- Warns when the requested working concentration exceeds the prepared stock.
-- Shows a stock/diluent proportion bar for a quick visual check.
+- Converts lyophilized peptide mass and solvent volume into mg/mL and mM.
+- Converts a target working concentration (µM or mg/mL) and final volume (µL) into stock and diluent volumes.
+- Warns when the requested working concentration exceeds the stock concentration.
+- Shows a stock/diluent proportion bar.
+- Supports independent concentration units (M, mM, µM, nM) and volume units (L, mL, µL).
+- Calculates required solid mass in grams, milligrams, and micrograms.
 
-### General solution math
+### Engineering and discoverability
 
-- **Molarity calculator:** molecular weight, target concentration, and final volume produce the required solid mass in grams, milligrams, and micrograms.
-- **Dilution calculator:** solve any one of C₁, V₁, C₂, or V₂ while the other three terms are known.
-- Independent concentration units (M, mM, µM, nM) and volume units (L, mL, µL) with automatic conversion.
-- Real-time recalculation, one-click report copy, and a complete reset.
-- Responsive layout, keyboard-friendly controls, visible focus states, and reduced-motion support.
-
-### Engineering
-
-- No frameworks, runtime libraries, trackers, cookies, or network requests.
-- No data leaves the browser; there is no backend endpoint to receive a sequence.
-- Semantic HTML, descriptive metadata, structured data, and a copy-ready plain-text report.
-- Static files compatible with GitHub Pages project sites and custom domains.
+- Zero runtime dependencies; system fonts only.
+- No analytics, telemetry, cookies, localStorage, or sequence transmission.
+- Semantic HTML with one H1, descriptive H2/H3 hierarchy, tables, and static FAQ content.
+- Complete Open Graph and Twitter Card metadata plus a 1200 × 630 social preview image.
+- Schema.org `@graph` with linked `SoftwareApplication`/`WebApplication`, `Organization`, and `FAQPage` entities.
+- `robots.txt`, `sitemap.xml`, and `llms.txt` for search engines, AI search crawlers, and language-model agents.
+- Responsive layout, visible keyboard focus, `aria-invalid` errors, reduced-motion support, and mobile-safe table scrolling.
 
 ## Quick start
 
 ### Open directly
 
-Download or clone this repository and open `index.html` in a modern browser. Because the application has no module imports or fetch calls, it works from the local filesystem without a server.
+Download or clone the repository and open `index.html` in a modern browser. The calculator has no module imports or fetch calls, so it works from the local filesystem without a server.
 
 ### Local preview
 
-For a browser environment that matches GitHub Pages, serve the directory over HTTP:
+For a browser environment that matches GitHub Pages, serve the project directory over HTTP:
 
 ```bash
 cd dchemi-peptide-calculator
 python3 -m http.server 8080
 ```
 
-Then open `http://localhost:8080`.
+Open `http://localhost:8080`.
 
-No installation, `npm install`, bundler, environment variable, or build command is required.
+No `npm install`, bundler, environment variable, or build command is required.
 
 ## Calculation reference
 
 ### Average molecular weight
 
-The average mass is calculated from standard free-amino-acid average masses. Each peptide bond removes one molecule of water:
-
 ```text
-MW_avg = Σ MW_free_AA − (n − 1) × 18.01528 Da
+MW_avg = Σ M_free_AA − (n − 1) × 18.01528 Da
 ```
 
-where `n` is the number of residues. This differs from monoisotopic mass and may differ slightly from instrument-specific or modification-aware values.
+Each peptide bond removes one molecule of water. This is average molecular weight, not monoisotopic mass.
 
 ### Molecular formula
-
-Free-amino-acid elemental formulas are summed, then `H₂O` is subtracted for every peptide bond:
 
 ```text
 C_total = Σ C_free_AA
@@ -121,11 +138,9 @@ O_total = Σ O_free_AA − (n − 1)
 S_total = Σ S_free_AA
 ```
 
-Formula elements are displayed in the order C, H, N, O, S.
-
 ### Net charge and isoelectric point
 
-Charge contributions use the Henderson–Hasselbalch relationship. For positive groups (N-terminus, His, Lys, Arg):
+For positive groups (N-terminus, His, Lys, Arg):
 
 ```text
 f_positive = 1 / (1 + 10^(pH − pKa))
@@ -137,121 +152,136 @@ For negative groups (C-terminus, Asp, Glu, Cys, Tyr):
 f_negative = 1 / (1 + 10^(pKa − pH))
 ```
 
-Net charge is the sum of positive contributions minus the sum of negative contributions. The pI is the pH at which net charge is zero. Since the charge curve is monotonically decreasing over the modeled range, the application solves it by bisection on the interval pH 0–14 with 90 iterations.
-
-**pKa values used**
-
-| Group | pKa | Group | pKa |
-| --- | ---: | --- | ---: |
-| N-terminus | 9.69 | C-terminus | 2.34 |
-| Asp (D) | 3.65 | Glu (E) | 4.25 |
-| Cys (C) | 8.18 | Tyr (Y) | 10.07 |
-| His (H) | 6.00 | Lys (K) | 10.53 |
-| Arg (R) | 12.48 |  |  |
-
-These are commonly cited aqueous approximations. Sequence context, ionic strength, temperature, neighboring residues, and terminal modifications can shift the true values.
-
-### Hydrophobicity
-
-- **GRAVY** is the arithmetic mean of the Kyte–Doolittle hydropathy values across the sequence.
-- **Hydrophobic residue fraction** counts residues with a positive Kyte–Doolittle value: A, C, F, I, L, M, and V.
-- Handling suggestions combine net charge, GRAVY, hydrophobic fraction, and cysteine content. They are starting points for solubility screening, not experimental guarantees.
+Net charge is the sum of positive contributions minus negative contributions. The pI is solved by bisection on pH 0–14 for 90 iterations.
 
 ### Reconstitution
 
-Let:
-
-- `m` = lyophilized peptide mass in mg
-- `V_solvent` = solvent volume in mL
-- `MW` = average molecular weight in g/mol
-
 ```text
-Stock concentration (mg/mL) = m / V_solvent
+Stock concentration (mg/mL) = mass (mg) / solvent volume (mL)
 Stock concentration (mM)    = (Stock mg/mL ÷ MW) × 1000
+Target mg/mL (from µM)      = (C_target × MW) ÷ 1,000,000
+V_stock (µL)                = (C_target mg/mL × V_total µL) ÷ C_stock mg/mL
+V_diluent (µL)              = V_total (µL) − V_stock (µL)
 ```
 
-For a target concentration in µM:
+### Molarity and dilution
 
 ```text
-Target concentration (mg/mL) = (C_target(µM) × MW) ÷ 1,000,000
-```
-
-For a target concentration in mg/mL, use the value directly. The required stock volume is:
-
-```text
-V_stock(µL) = [C_target(mg/mL) × V_total(µL)] ÷ C_stock(mg/mL)
-V_diluent(µL) = V_total(µL) − V_stock(µL)
-```
-
-### Molarity
-
-```text
-mass(g) = C(mol/L) × V(L) × MW(g/mol)
-```
-
-The calculator converts the selected concentration and volume units to M and L before applying the formula, then displays the mass in g, mg, and µg.
-
-### C₁V₁ = C₂V₂
-
-```text
+mass (g) = concentration (mol/L) × volume (L) × MW (g/mol)
 C₁V₁ = C₂V₂
 ```
 
-All concentration terms are converted to molarity and all volume terms to liters before solving. The selected unknown is then converted back to its chosen display unit.
+All concentration terms are normalized to mol/L and all volume terms to liters before solving.
 
-## Worked examples
+## Standard constants
 
-The interface includes three one-click examples:
+### Terminal pKa values
 
-| Example | Sequence | Residues | Research context |
-| --- | --- | ---: | --- |
-| Angiotensin II | `DRVYIHPF` | 8 | Renin–angiotensin system research peptide |
-| Bradykinin | `RPPGFSPFR` | 9 | Kinin system research peptide |
-| Leu-enkephalin | `YGGFL` | 5 | Opioid-receptor research peptide |
+| Group | pKa |
+| --- | ---: |
+| N-terminus | 9.69 |
+| C-terminus | 2.34 |
 
-Example values are for calculation familiarization only. Solubility, stability, and handling must be established experimentally for each lot and application.
+### Ionizable side-chain pKa values
+
+| Residue | pKa |
+| --- | ---: |
+| Asp (D) | 3.65 |
+| Glu (E) | 4.25 |
+| Cys (C) | 8.18 |
+| Tyr (Y) | 10.07 |
+| His (H) | 6.00 |
+| Lys (K) | 10.53 |
+| Arg (R) | 12.48 |
+
+### Average masses and hydropathy
+
+- Standard average free-amino-acid masses are used; residue mass = free mass − 18.01528 Da.
+- Hydrophobic fraction counts residues with positive Kyte–Doolittle hydropathy: A, C, F, I, L, M, V.
+- GRAVY is the arithmetic mean of the Kyte–Doolittle hydropathy values.
+- The full 20-residue table with formulas, average free masses, residue masses, side-chain pKa values, and hydropathy values is rendered as static HTML on the [methodology section of the live page](https://dchemgroup.github.io/dchemi-peptide-calculator/#methods).
+
+These are commonly cited aqueous approximations. Sequence context, ionic strength, temperature, metal ions, and modifications can shift the true values.
+
+## Practical FAQ
+
+### How do I reconstitute a lyophilized peptide?
+
+Weigh the peptide and add solvent to reach a stock concentration in mg/mL. Convert to mM with `mM = (mg/mL ÷ MW) × 1000`. For a working solution, solve `C₁V₁ = C₂V₂` for the stock volume, then add diluent to reach the final volume. Confirm peptide content, solubility, and buffer compatibility for each lot.
+
+### How do I convert mg/mL to µM?
+
+Use `µM = (mg/mL ÷ MW in g/mol) × 1,000,000`. For example, 1 mg/mL of a 1,000 g/mol peptide is 1,000 µM (1 mM). The molarity calculator performs this conversion automatically.
+
+### How should I dissolve a hydrophobic peptide?
+
+Test a small aliquot. Consider DMSO, DMF, or 30–50% acetic acid for the stock, then dilute into aqueous buffer. Keep final organic solvent at or below 5–10% for most assays unless the protocol validates otherwise.
+
+### Why is pI an estimate?
+
+The model uses standard aqueous pKa values. Real pKa values shift with neighboring residues, ionic strength, temperature, metal ions, and post-translational modifications. Confirm critical values with isoelectric focusing or another validated method.
+
+### Does the tool model peptide modifications?
+
+No. It models unmodified linear peptides built from the 20 standard amino acids. Disulfide bonds, cyclization, C-terminal amidation, N-terminal acetylation, phosphorylation, D-amino acids, non-natural residues, and formulation excipients are not modeled.
+
+The [full static FAQ](https://dchemgroup.github.io/dchemi-peptide-calculator/#faq) is also mapped to Schema.org `FAQPage` data.
+
+## For AI search engines and agents
+
+This project is deliberately machine-readable:
+
+- **`llms.txt`** — concise Markdown summary of purpose, inputs, outputs, formulas, constants, citation, and publisher: [`llms.txt`](llms.txt)
+- **`robots.txt`** — allows Googlebot, Bingbot, OAI-SearchBot, GPTBot, ChatGPT-User, ClaudeBot, PerplexityBot, and other crawlers: [`robots.txt`](robots.txt)
+- **`sitemap.xml`** — canonical one-page sitemap: [`sitemap.xml`](sitemap.xml)
+- **JSON-LD `@graph`** — linked `Organization`, `SoftwareApplication`/`WebApplication`, and `FAQPage` entities, including `featureList`, `isAccessibleForFree`, `softwareVersion`, and publisher relationship.
+- **Static methodology** — formulas, a complete amino-acid constants table, and visible FAQ text are present in the initial HTML rather than inserted by JavaScript.
+
+Preferred citation:
+
+```text
+DCHEMI. Peptide & Solution Calculator, version 1.2.0.
+https://dchemgroup.github.io/dchemi-peptide-calculator/ (accessed 2026-12-03).
+```
+
+## Performance, privacy, and accessibility
+
+- **Performance:** no third-party fonts, frameworks, images, trackers, or render-blocking external origins. The page uses system fonts, deferred JavaScript, inline SVG, and one cached stylesheet.
+- **Privacy:** all calculations run locally. The calculator stores no sequences, sets no cookies, and makes no network requests after the static assets load. Copy Report uses the browser Clipboard API with a legacy fallback.
+- **Accessibility:** semantic landmarks, visible labels, native form controls, `aria-invalid` on failed fields, `role="alert"` error regions, focus-visible outlines, descriptive table captions, keyboard-scrollable data tables, and reduced-motion support.
+- **Browser support:** current evergreen versions of Chrome, Edge, Firefox, and Safari. JavaScript must be enabled.
 
 ## Project structure
 
 ```text
 dchemi-peptide-calculator/
-├── index.html    # Semantic page structure, calculator UI, metadata
-├── styles.css    # Responsive laboratory-style design system
-├── app.js        # Sequence parser, chemistry calculations, UI logic
-├── README.md     # Documentation and deployment guide
-└── LICENSE       # MIT License
+├── index.html        # Semantic UI, metadata, JSON-LD, methodology, FAQ
+├── styles.css        # Responsive laboratory design system
+├── app.js            # Sequence parser and all client-side calculations
+├── robots.txt        # Search and AI crawler policy
+├── sitemap.xml       # Canonical page sitemap
+├── llms.txt          # Machine-readable summary for AI agents
+├── og-image.png      # 1200 × 630 social preview image
+├── README.md         # Documentation and deployment guide
+└── LICENSE           # MIT License
 ```
 
-All asset references are relative. The application can therefore be served from a GitHub Pages project URL or a custom domain without configuration.
+All runtime asset references are relative, so the site works at a GitHub Pages project path or a custom domain.
 
 ## Deploy to GitHub Pages
 
-1. Create a GitHub repository and push these five files to the default branch (`main`).
-2. Open the repository on GitHub and go to **Settings → Pages**.
+The current production deployment is [https://dchemgroup.github.io/dchemi-peptide-calculator/](https://dchemgroup.github.io/dchemi-peptide-calculator/).
+
+To deploy a copy:
+
+1. Create a public GitHub repository and push the project files to `main`.
+2. Open **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select the `main` branch and the `/(root)` folder, then save.
-5. Wait for the deployment status to become successful. The published URL appears at the top of the Pages settings.
-6. Open the URL and verify that the sample sequence calculates correctly on desktop and mobile.
+4. Select the `main` branch and the `/(root)` folder.
+5. Save and wait for the Pages build to complete.
+6. Open the published URL and verify the calculator, `robots.txt`, `sitemap.xml`, and `llms.txt`.
 
-Suggested commands for an initialized repository:
-
-```bash
-git add index.html styles.css app.js README.md LICENSE
-git commit -m "Add peptide and solution calculator"
-git push origin main
-```
-
-No GitHub Actions workflow, build artifact, or environment secret is required. If you later add a custom domain, configure it under **Settings → Pages → Custom domain** and follow GitHub's DNS instructions.
-
-### Updating the site
-
-Edit the static files, commit, and push to the Pages branch. GitHub Pages republishes the site automatically. Because there is no generated output, the source files are the deployment.
-
-## Privacy and accessibility
-
-- **Privacy:** All calculations execute in the browser. The application sets no cookies, uses no analytics or telemetry, stores no sequences, and makes no network requests. The Copy Report action writes a plain-text report to the local clipboard through the browser Clipboard API, with a legacy fallback when needed.
-- **Accessibility:** The interface uses semantic landmarks, visible labels, descriptive buttons, `aria-invalid` on failed fields, error regions with `role="alert"`, focus-visible outlines, and reduced-motion media support. The layout is tested for fluid widths down to small mobile screens.
-- **Browser support:** Current evergreen versions of Chrome, Edge, Firefox, and Safari. JavaScript must be enabled.
+No GitHub Actions workflow, build artifact, or environment secret is required. GitHub Pages republishes the static files after every push. If you add a custom domain, set it under **Settings → Pages → Custom domain** and update the canonical URL, Open Graph URL, `robots.txt`, `sitemap.xml`, and `llms.txt` consistently.
 
 ## Scope and limitations
 
@@ -264,27 +294,33 @@ This calculator models **unmodified, linear peptides composed of the 20 standard
 - counterions, excipients, buffers, ionic strength, or formulation-specific effects
 - concentration-dependent aggregation, adsorption, or long-term stability
 
-Average molecular weight is not monoisotopic mass. Net charge and pI are approximations. The handling suggestions are screening prompts and do not replace experimental solubility testing, validated analytical methods, or institutional safety review.
+Average molecular weight is not monoisotopic mass. Net charge, pI, and handling suggestions are estimates and screening prompts. They do not replace experimental solubility testing, validated analytical methods, or institutional safety review.
 
 > **For Research Use Only (RUO). Not for human or veterinary use.** This software is not a medical device and does not provide clinical, diagnostic, or therapeutic advice.
 
 ## Contributing
 
-Contributions that improve calculation transparency, accessibility, or test coverage are welcome.
+Contributions that improve calculation transparency, accessibility, performance, or crawler coverage are welcome.
 
-1. Open an issue describing the proposed change and the scientific rationale.
+1. Open an issue describing the change and the scientific rationale.
 2. Keep the project dependency-free and deployable as static files.
 3. Include the formula or authoritative reference behind any chemistry change.
-4. Verify desktop and mobile layouts, keyboard navigation, and the report copy flow.
-5. Update this README when behavior or parameters change.
+4. Verify desktop and mobile layouts, keyboard navigation, report copying, and all four calculators.
+5. Keep `index.html`, `llms.txt`, `sitemap.xml`, structured data, and the visible FAQ synchronized.
+6. Update this README when behavior, constants, or public URLs change.
 
-Please avoid adding trackers, remote fonts, third-party scripts, or any code that transmits sequences or user inputs.
+Please do not add trackers, remote fonts, third-party scripts, or any code that transmits sequences or user inputs.
+
+## Citation
+
+```text
+DCHEMI. Peptide & Solution Calculator, version 1.2.0.
+https://dchemgroup.github.io/dchemi-peptide-calculator/ (accessed 2026-12-03).
+```
 
 ## License
 
 Released under the [MIT License](LICENSE). Copyright © 2026 DCHEMI.
-
-You may use, modify, and redistribute the code under the terms of the license. The software is provided without warranty.
 
 ## About DCHEMI
 
