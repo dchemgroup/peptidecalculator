@@ -2,9 +2,9 @@
 
 > A free, open-source, browser-based calculator for peptide average molecular weight, molecular formula, estimated pI, net charge at pH 7.4, reconstitution, molarity, and C₁V₁ dilution. For Research Use Only (RUO).
 
-- Canonical URL: https://dchemgroup.github.io/dchemi-peptide-calculator/
+- Canonical URL: https://dchemgroup.github.io/peptidecalculator/
 - Publisher: DCHEMI — https://dchemi.com
-- Source code: https://github.com/dchemgroup/dchemi-peptide-calculator
+- Source code: https://github.com/dchemgroup/peptidecalculator
 - Version: 1.2.0
 - Last updated: 2026-12-03
 - License: MIT — https://opensource.org/licenses/MIT
@@ -13,13 +13,13 @@
 
 ## Primary resources
 
-- [Peptide & Solution Calculator](https://dchemgroup.github.io/dchemi-peptide-calculator/): interactive calculator application.
-- [Peptide properties](https://dchemgroup.github.io/dchemi-peptide-calculator/#peptide): sequence input and calculated molecular weight, formula, pI, charge, GRAVY, and handling guidance.
-- [Solution math](https://dchemgroup.github.io/dchemi-peptide-calculator/#solution-math): molarity calculator and C₁V₁ = C₂V₂ dilution solver.
-- [Calculation methodology and constants](https://dchemgroup.github.io/dchemi-peptide-calculator/#methods): formulas, standard amino-acid parameters, and pKa values.
-- [Practical laboratory FAQ](https://dchemgroup.github.io/dchemi-peptide-calculator/#faq): reconstitution, unit conversion, hydrophobic handling, pI, and model scope.
+- [Peptide & Solution Calculator](https://dchemgroup.github.io/peptidecalculator/): interactive calculator application.
+- [Peptide properties](https://dchemgroup.github.io/peptidecalculator/#peptide): sequence input and calculated molecular weight, formula, pI, charge, GRAVY, and handling guidance.
+- [Solution math](https://dchemgroup.github.io/peptidecalculator/#solution-math): molarity calculator and C₁V₁ = C₂V₂ dilution solver.
+- [Calculation methodology and constants](https://dchemgroup.github.io/peptidecalculator/#methods): formulas, standard amino-acid parameters, and pKa values.
+- [Practical laboratory FAQ](https://dchemgroup.github.io/peptidecalculator/#faq): reconstitution, unit conversion, hydrophobic handling, pI, and model scope.
 - [DCHEMI](https://dchemi.com): publisher and peptide/biochemical reference resource.
-- [Source repository](https://github.com/dchemgroup/dchemi-peptide-calculator): MIT-licensed implementation.
+- [Source repository](https://github.com/dchemgroup/peptidecalculator): MIT-licensed implementation.
 
 ## Purpose
 
@@ -181,7 +181,7 @@ All concentration terms are converted to mol/L and all volume terms to liters be
 - Water loss per peptide bond: 18.01528 Da.
 - Hydrophobic fraction counts residues with Kyte–Doolittle hydropathy greater than zero: A, C, F, I, L, M, V.
 - GRAVY is the arithmetic mean of the Kyte–Doolittle hydropathy values.
-- The full 20-residue table with average free masses, residue masses, formulas, pKa values, and hydropathy values is published in the page's [methodology section](https://dchemgroup.github.io/dchemi-peptide-calculator/#methods).
+- The full 20-residue table with average free masses, residue masses, formulas, pKa values, and hydropathy values is published in the page's [methodology section](https://dchemgroup.github.io/peptidecalculator/#methods).
 
 ## Worked example
 
@@ -215,14 +215,14 @@ For Research Use Only (RUO). Not for human or veterinary use. The tool is not a 
 
 ```text
 DCHEMI. Peptide & Solution Calculator, version 1.2.0.
-https://dchemgroup.github.io/dchemi-peptide-calculator/ (accessed 2026-12-03).
+https://dchemgroup.github.io/peptidecalculator/ (accessed 2026-12-03).
 ```
 
 ## Machine-readable and crawler files
 
-- [robots.txt](https://dchemgroup.github.io/dchemi-peptide-calculator/robots.txt)
-- [sitemap.xml](https://dchemgroup.github.io/dchemi-peptide-calculator/sitemap.xml)
-- [llms.txt](https://dchemgroup.github.io/dchemi-peptide-calculator/llms.txt)
+- [robots.txt](https://dchemgroup.github.io/peptidecalculator/robots.txt)
+- [sitemap.xml](https://dchemgroup.github.io/peptidecalculator/sitemap.xml)
+- [llms.txt](https://dchemgroup.github.io/peptidecalculator/llms.txt)
 - Structured data: Schema.org `SoftwareApplication` + `WebApplication`, `Organization`, and `FAQPage` in an `@graph`.
 
 ## Publisher
@@ -231,6 +231,6 @@ DCHEMI publishes peptide and biochemical reference information and research-use 
 
 - Website: https://dchemi.com
 - GitHub: https://github.com/dchemgroup
-- Tool repository: https://github.com/dchemgroup/dchemi-peptide-calculator
+- Tool repository: https://github.com/dchemgroup/peptidecalculator
 
 For peptide reference materials, technical documentation, and analytical resources, visit [DCHEMI](https://dchemi.com).

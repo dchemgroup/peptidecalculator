@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://dchemgroup.github.io/dchemi-peptide-calculator/</loc>
+    <loc>https://dchemgroup.github.io/peptidecalculator/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://dchemgroup.github.io/dchemi-peptide-calculator/og-image.png</image:loc>
+      <image:loc>https://dchemgroup.github.io/peptidecalculator/og-image.png</image:loc>
       <image:title>Peptide &amp; Solution Calculator by DCHEMI</image:title>
       <image:caption>Molecular weight, pI, reconstitution, molarity, and dilution calculator for laboratory research.</image:caption>
     </image:image>

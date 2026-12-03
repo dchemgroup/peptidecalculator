@@ -1,6 +1,6 @@
 # robots.txt — Peptide & Solution Calculator
-# https://dchemgroup.github.io/dchemi-peptide-calculator/
-# AI-readable summary: https://dchemgroup.github.io/dchemi-peptide-calculator/llms.txt
+# https://dchemgroup.github.io/peptidecalculator/
+# AI-readable summary: https://dchemgroup.github.io/peptidecalculator/llms.txt
 
 User-agent: *
 Allow: /
@@ -50,4 +50,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://dchemgroup.github.io/dchemi-peptide-calculator/sitemap.xml
+Sitemap: https://dchemgroup.github.io/peptidecalculator/sitemap.xml

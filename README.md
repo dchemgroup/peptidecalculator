@@ -2,14 +2,14 @@
 
 **A free, open-source peptide calculator for average molecular weight, estimated pI, net charge, reconstitution, molarity, and C₁V₁ dilution — all in the browser.**
 
-[![Live demo](https://img.shields.io/badge/live%20demo-GitHub%20Pages-0b5b49.svg)](https://dchemgroup.github.io/dchemi-peptide-calculator/)
+[![Live demo](https://img.shields.io/badge/live%20demo-GitHub%20Pages-0b5b49.svg)](https://dchemgroup.github.io/peptidecalculator/)
 [![MIT License](https://img.shields.io/badge/license-MIT-0b5b49.svg)](LICENSE)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-0b5b49.svg)
 ![Build step](https://img.shields.io/badge/build-none-0b5b49.svg)
 ![Research use only](https://img.shields.io/badge/use-research%20only-9a651e.svg)
 ![LLMs.txt](https://img.shields.io/badge/llms.txt-ready-0b5b49.svg)
 
-[**Open the calculator →**](https://dchemgroup.github.io/dchemi-peptide-calculator/) · [Source repository](https://github.com/dchemgroup/dchemi-peptide-calculator) · [DCHEMI reference site](https://dchemi.com)
+[**Open the calculator →**](https://dchemgroup.github.io/peptidecalculator/) · [Source repository](https://github.com/dchemgroup/peptidecalculator) · [DCHEMI reference site](https://dchemi.com)
 
 ![Peptide & Solution Calculator — molecular weight, pI, reconstitution, and molarity](og-image.png)
 
@@ -40,7 +40,7 @@ Maintained and supported by [DCHEMI](https://dchemi.com), a publisher of peptide
 
 ## Live demo
 
-**Open the calculator:** [https://dchemgroup.github.io/dchemi-peptide-calculator/](https://dchemgroup.github.io/dchemi-peptide-calculator/)
+**Open the calculator:** [https://dchemgroup.github.io/peptidecalculator/](https://dchemgroup.github.io/peptidecalculator/)
 
 The live site is a static, single-page application served from GitHub Pages with HTTPS enforced. There is no sign-up, backend, database, package manager at runtime, or data upload.
 
@@ -110,7 +110,7 @@ Download or clone the repository and open `index.html` in a modern browser. The 
 For a browser environment that matches GitHub Pages, serve the project directory over HTTP:
 
 ```bash
-cd dchemi-peptide-calculator
+cd peptidecalculator
 python3 -m http.server 8080
 ```
 
@@ -199,7 +199,7 @@ All concentration terms are normalized to mol/L and all volume terms to liters b
 - Standard average free-amino-acid masses are used; residue mass = free mass − 18.01528 Da.
 - Hydrophobic fraction counts residues with positive Kyte–Doolittle hydropathy: A, C, F, I, L, M, V.
 - GRAVY is the arithmetic mean of the Kyte–Doolittle hydropathy values.
-- The full 20-residue table with formulas, average free masses, residue masses, side-chain pKa values, and hydropathy values is rendered as static HTML on the [methodology section of the live page](https://dchemgroup.github.io/dchemi-peptide-calculator/#methods).
+- The full 20-residue table with formulas, average free masses, residue masses, side-chain pKa values, and hydropathy values is rendered as static HTML on the [methodology section of the live page](https://dchemgroup.github.io/peptidecalculator/#methods).
 
 These are commonly cited aqueous approximations. Sequence context, ionic strength, temperature, metal ions, and modifications can shift the true values.
 
@@ -225,7 +225,7 @@ The model uses standard aqueous pKa values. Real pKa values shift with neighbori
 
 No. It models unmodified linear peptides built from the 20 standard amino acids. Disulfide bonds, cyclization, C-terminal amidation, N-terminal acetylation, phosphorylation, D-amino acids, non-natural residues, and formulation excipients are not modeled.
 
-The [full static FAQ](https://dchemgroup.github.io/dchemi-peptide-calculator/#faq) is also mapped to Schema.org `FAQPage` data.
+The [full static FAQ](https://dchemgroup.github.io/peptidecalculator/#faq) is also mapped to Schema.org `FAQPage` data.
 
 ## For AI search engines and agents
 
@@ -241,7 +241,7 @@ Preferred citation:
 
 ```text
 DCHEMI. Peptide & Solution Calculator, version 1.2.0.
-https://dchemgroup.github.io/dchemi-peptide-calculator/ (accessed 2026-12-03).
+https://dchemgroup.github.io/peptidecalculator/ (accessed 2026-12-03).
 ```
 
 ## Performance, privacy, and accessibility
@@ -254,7 +254,7 @@ https://dchemgroup.github.io/dchemi-peptide-calculator/ (accessed 2026-12-03).
 ## Project structure
 
 ```text
-dchemi-peptide-calculator/
+peptidecalculator/
 ├── index.html        # Semantic UI, metadata, JSON-LD, methodology, FAQ
 ├── styles.css        # Responsive laboratory design system
 ├── app.js            # Sequence parser and all client-side calculations
@@ -270,7 +270,7 @@ All runtime asset references are relative, so the site works at a GitHub Pages p
 
 ## Deploy to GitHub Pages
 
-The current production deployment is [https://dchemgroup.github.io/dchemi-peptide-calculator/](https://dchemgroup.github.io/dchemi-peptide-calculator/).
+The current production deployment is [https://dchemgroup.github.io/peptidecalculator/](https://dchemgroup.github.io/peptidecalculator/).
 
 To deploy a copy:
 
@@ -315,7 +315,7 @@ Please do not add trackers, remote fonts, third-party scripts, or any code that 
 
 ```text
 DCHEMI. Peptide & Solution Calculator, version 1.2.0.
-https://dchemgroup.github.io/dchemi-peptide-calculator/ (accessed 2026-12-03).
+https://dchemgroup.github.io/peptidecalculator/ (accessed 2026-12-03).
 ```
 
 ## License

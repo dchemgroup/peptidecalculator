@@ -11,7 +11,7 @@
   const C_TERM_PKA = 2.34;
   const MAX_SEQUENCE_LENGTH = 2000;
   const APP_VERSION = "1.2.0";
-  const TOOL_URL = "https://dchemgroup.github.io/dchemi-peptide-calculator/";
+  const TOOL_URL = "https://dchemgroup.github.io/peptidecalculator/";
   const BRAND_URL = "https://dchemi.com";
 
   const AMINO_ACIDS = Object.freeze({
