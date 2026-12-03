@@ -4,6 +4,9 @@
 
 Calculate average molecular weight, molecular formula, estimated pI, net charge at pH 7.4, reconstitution volumes, molarity, and C₁V₁ = C₂V₂ dilutions without a build step, backend, account, or data upload.
 
+**Live calculator:** [dchemgroup.github.io/dchemi-peptide-calculator](https://dchemgroup.github.io/dchemi-peptide-calculator/)  
+**Source repository:** [github.com/dchemgroup/dchemi-peptide-calculator](https://github.com/dchemgroup/dchemi-peptide-calculator)
+
 Maintained and supported by [DCHEMI](https://dchemi.com). Explore the [DCHEMI Peptide & Biochemical Reference](https://dchemi.com) for laboratory research tools and technical resources.
 
 [![MIT License](https://img.shields.io/badge/license-MIT-0b5b49.svg)](LICENSE)
@@ -32,9 +35,11 @@ Maintained and supported by [DCHEMI](https://dchemi.com). Explore the [DCHEMI Pe
 
 ## Live demo
 
+**Open the calculator:** [https://dchemgroup.github.io/dchemi-peptide-calculator/](https://dchemgroup.github.io/dchemi-peptide-calculator/)
+
 The project is intentionally a static, single-page application. There is no server-side rendering, router, package manager, or compilation step: `index.html`, `styles.css`, and `app.js` are the complete application.
 
-A public demo can be published directly from this repository with GitHub Pages. After deployment, open the Pages URL shown under **Settings → Pages** and start typing a peptide sequence. The three example buttons load common research peptides immediately.
+The public demo is deployed from this repository with GitHub Pages. Start typing a peptide sequence or use one of the three example buttons. The same source can be deployed to another GitHub account by following [Deploy to GitHub Pages](#deploy-to-github-pages).
 
 For peptide reference information, technical resources, and the companion catalog, visit the [DCHEMI Peptide & Biochemical Reference](https://dchemi.com).
 
